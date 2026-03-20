@@ -1,0 +1,21 @@
+{
+  "name": "git-activity-monorepo",
+  "private": true,
+  "version": "0.1.0",
+  "packageManager": "pnpm@9.12.2",
+  "scripts": {
+    "dev": "turbo run dev --parallel",
+    "build": "turbo run build",
+    "lint": "turbo run lint",
+    "typecheck": "turbo run typecheck",
+    "web:clean": "powershell -NoProfile -Command \"$paths=@('apps/web/.next','apps/web/.turbo'); foreach($p in $paths){ if(Test-Path $p){ Remove-Item -Recurse -Force $p } }\"",
+    "web:reset": "pnpm web:clean && pnpm --filter @git-insight/web dev",
+    "db:migrate": "pnpm --filter @git-insight/db db:migrate",
+    "db:seed": "pnpm --filter @git-insight/db db:seed"
+  },
+  "devDependencies": {
+    "@types/node": "^22.13.10",
+    "turbo": "^2.4.4",
+    "typescript": "^5.8.2"
+  }
+}
